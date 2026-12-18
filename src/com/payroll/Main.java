@@ -62,6 +62,7 @@ public class Main {
                 8. Payroll summary
                 9. Assign employee to a manager
                 0. Exit
+              
                 --------------------------------------""");
     }
 
@@ -133,7 +134,18 @@ public class Main {
             System.out.printf("  %-14s %,.2f%n", entry.getKey(), entry.getValue());
         }
     }
-
+    private static void updateEmployee() {
+        Employee employee = service.findById(readInt("Employee ID: "));
+        String name = readLine("New name (press Enter to keep \"" + employee.getName() + "\"): ");
+        if (!name.isBlank()) {
+            employee.setName(name);
+        }
+        String dept = readLine("New department (press Enter to keep \"" + employee.getDepartment() + "\"): ");
+        if (!dept.isBlank()) {
+            employee.setDepartment(dept);
+        }
+        System.out.println("Updated: " + employee);
+    }
     private static void seedSampleData() {
         Manager manager = new Manager(1, "Anita Rao", "Engineering", 90_000, 20_000);
         FullTimeEmployee dev = new FullTimeEmployee(2, "Ravi Kumar", "Engineering", 60_000, 5_000);
